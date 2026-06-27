@@ -1,13 +1,19 @@
 import { Product } from "../types";
 import { useCart } from "../cart/CartContext";
+import { PRODUCT_IMAGES } from "../productImages";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { add } = useCart();
+  const image = PRODUCT_IMAGES[product.id];
 
   return (
     <article className="product">
       <div className="product__image" style={{ background: product.accent }}>
-        <span>{product.emoji}</span>
+        {image ? (
+          <img src={image} alt={product.name} loading="lazy" />
+        ) : (
+          <span>{product.emoji}</span>
+        )}
       </div>
       <div className="product__body">
         <h3 className="product__name">{product.name}</h3>
