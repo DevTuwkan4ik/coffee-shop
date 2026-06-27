@@ -1,0 +1,78 @@
+import { Product } from "../types";
+
+// Встроенный каталог — используется как витрина на GitHub Pages (без бэкенда).
+// Те же данные засеяны в базу (db/init.sql), когда магазин запущен через Docker.
+export const PRODUCTS: Product[] = [
+  {
+    id: 1,
+    name: "Эфиопия Иргачеффе",
+    description: "Светлая обжарка, ноты жасмина и цитруса. Зерно 250 г.",
+    price: 890,
+    category: "beans",
+    emoji: "🫘",
+    accent: "#d9a86c",
+  },
+  {
+    id: 2,
+    name: "Колумбия Супремо",
+    description: "Средняя обжарка, шоколад и карамель. Зерно 250 г.",
+    price: 790,
+    category: "beans",
+    emoji: "🫘",
+    accent: "#c98a5e",
+  },
+  {
+    id: 3,
+    name: "Бразилия Сантос",
+    description: "Тёмная обжарка, орех и какао. Молотый, 250 г.",
+    price: 690,
+    category: "ground",
+    emoji: "☕",
+    accent: "#a96f4c",
+  },
+  {
+    id: 4,
+    name: "Эспрессо-смесь «Утро»",
+    description: "Плотная крема, баланс сладости и горечи. Молотый, 250 г.",
+    price: 740,
+    category: "ground",
+    emoji: "☕",
+    accent: "#8c5a3c",
+  },
+  {
+    id: 5,
+    name: "Капсулы «Ристретто» ×10",
+    description: "Интенсивный вкус, совместимы с Nespresso®.",
+    price: 540,
+    category: "capsules",
+    emoji: "🔘",
+    accent: "#6f4630",
+  },
+  {
+    id: 6,
+    name: "Капсулы «Лунго» ×10",
+    description: "Мягкий вкус для большой чашки.",
+    price: 540,
+    category: "capsules",
+    emoji: "🔘",
+    accent: "#7d5238",
+  },
+  {
+    id: 7,
+    name: "Кофеварка-гейзер 300 мл",
+    description: "Алюминий, на 6 чашек. Классическая мока.",
+    price: 1990,
+    category: "accessories",
+    emoji: "🫖",
+    accent: "#5b6b73",
+  },
+  {
+    id: 8,
+    name: "Ручная кофемолка",
+    description: "Керамические жернова, регулировка помола.",
+    price: 2490,
+    category: "accessories",
+    emoji: "⚙️",
+    accent: "#4f5b62",
+  },
+];
