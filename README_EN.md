@@ -12,6 +12,8 @@ as the database — the whole stack spins up with a single Docker command.
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![CI](https://github.com/DevTuwkan4ik/coffee-shop/actions/workflows/ci.yml/badge.svg)
 
 ## 🌐 Live demo
 
@@ -55,6 +57,30 @@ docker compose up --build
 
 Stop: `docker compose down` (add `-v` to also drop the database volume).
 
+## 🧪 Tests
+
+```bash
+cd frontend
+npm install
+npm run build
+npx playwright install --with-deps chromium   # once
+npm run test:e2e
+```
+
+9 **Playwright** tests in a real headless browser, against demo mode
+(no backend): catalog loading, the header count badge, quantity
++/− updating the total, removing a line, HTML5 checkout-form
+validation, a full order completing and clearing the cart afterward,
+and cart persistence in `localStorage` across reloads.
+
+A separate CI job (`docker-e2e` in `.github/workflows/ci.yml`) spins up
+the whole stack with `docker compose` and checks the **real** backend
+and PostgreSQL integration: the catalog genuinely comes from the
+database, a placed order gets an authentic database-generated ID, and
+the order total is computed **on the server** from DB prices — even
+if the client deliberately sends a lowballed total, the server ignores
+it and recomputes its own.
+
 ## 📚 API
 
 | Method | Path | Description |
@@ -88,6 +114,9 @@ coffee-shop/
 └── frontend/                 # React + TypeScript + Vite
     ├── Dockerfile            # build + nginx
     ├── nginx.conf
+    ├── playwright.config.ts
+    ├── e2e/
+    │   └── cart-flow.spec.ts
     └── src/
         ├── App.tsx, api.ts, types.ts
         ├── cart/CartContext.tsx

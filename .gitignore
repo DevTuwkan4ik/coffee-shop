@@ -4,3 +4,6 @@ dist/
 .env
 .DS_Store
 npm-debug.log*
+/frontend/test-results/
+/frontend/playwright-report/
+/frontend/playwright/.cache/

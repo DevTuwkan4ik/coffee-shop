@@ -12,6 +12,8 @@
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![CI](https://github.com/DevTuwkan4ik/coffee-shop/actions/workflows/ci.yml/badge.svg)
 
 ## 🌐 Живое демо
 
@@ -55,6 +57,29 @@ docker compose up --build
 
 Остановить: `docker compose down` (добавь `-v`, чтобы удалить данные базы).
 
+## 🧪 Тесты
+
+```bash
+cd frontend
+npm install
+npm run build
+npx playwright install --with-deps chromium   # один раз
+npm run test:e2e
+```
+
+9 тестов на **Playwright** в настоящем headless-браузере, против
+демо-режима (без бэкенда): загрузка каталога, счётчик в шапке,
+изменение количества и пересчёт суммы, удаление позиции, HTML5-валидация
+формы оформления, полный сценарий заказа с очисткой корзины после
+успеха, сохранение корзины в `localStorage` между перезагрузками.
+
+Отдельная джоба CI (`docker-e2e` в `.github/workflows/ci.yml`) поднимает
+весь стек через `docker compose` и проверяет **настоящую** интеграцию с
+бэкендом и PostgreSQL: каталог реально приходит из базы, оформленный
+заказ получает подлинный ID из базы данных, а сумма заказа считается
+**на сервере** по ценам из базы — даже если специально отправить
+заниженную сумму с клиента, сервер её проигнорирует и пересчитает сам.
+
 ## 📚 API
 
 | Метод | Путь | Описание |
@@ -88,6 +113,9 @@ coffee-shop/
 └── frontend/                 # React + TypeScript + Vite
     ├── Dockerfile            # сборка + nginx
     ├── nginx.conf
+    ├── playwright.config.ts
+    ├── e2e/
+    │   └── cart-flow.spec.ts
     └── src/
         ├── App.tsx, api.ts, types.ts
         ├── cart/CartContext.tsx
